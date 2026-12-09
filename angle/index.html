@@ -3,24 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Angle</title>
-  <meta name="description" content="Convert common angle units for everyday, scientific, and engineering use.">
-  <meta name="keywords" content="Angle, angle converter">
+  <title>Angle Converter - Degrees, Radians, Gradians, Turns, Arcminutes</title>
+  <meta name="description" content="Convert between 8 angle units: degrees, radians, gradians, turns, arcminutes, arcseconds, milliradians, and full circles. Useful for geometry, navigation, and engineering.">
+  <meta name="keywords" content="Angle Converter, Angle Conversion, Degrees, Radians, Gradians, Arcminutes, Arcseconds">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://theuniversalconverter.com/angle/">
   <meta property="og:title" content="Angle">
   <meta property="og:description" content="Convert common angle units for everyday, scientific, and engineering use.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theuniversalconverter.com/angle/">
-  <meta property="og:image" content="https://theuniversalconverter.com/logo.svg">
+  <meta property="og:image" content="https://theuniversalconverter.com/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Angle">
   <meta name="twitter:description" content="Convert common angle units for everyday, scientific, and engineering use.">
-  <meta name="twitter:image" content="https://theuniversalconverter.com/logo.svg">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="manifest" href="../site.webmanifest">
+  <meta name="twitter:image" content="https://theuniversalconverter.com/og-image.png?v=2">
+  <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=2">
+  <link rel="manifest" href="../site.webmanifest?v=2">
   <meta name="theme-color" content="#0f9f9a">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
@@ -29,10 +31,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Angle", "description": "Convert common angle units for everyday, scientific, and engineering use.", "url": "https://theuniversalconverter.com/angle/"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theuniversalconverter.com/"}, {"@type": "ListItem", "position": 2, "name": "Angle", "item": "https://theuniversalconverter.com/angle/"}]}</script>
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Angle Units", "url": "https://theuniversalconverter.com/angle/", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Degree", "url": "https://theuniversalconverter.com/angle/"}, {"@type": "ListItem", "position": 2, "name": "Radian", "url": "https://theuniversalconverter.com/angle/"}, {"@type": "ListItem", "position": 3, "name": "Gradian", "url": "https://theuniversalconverter.com/angle/"}, {"@type": "ListItem", "position": 4, "name": "Mil", "url": "https://theuniversalconverter.com/angle/"}]}</script>
+
   <script src="../adsense-config.js" defer></script>
-  <script src="../adsense.js" defer></script>  <meta name="google-adsense-account" content="ca-pub-4632693492035799">
-  <script type="text/plain" data-cookie-category="advertising" data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4632693492035799" async crossorigin="anonymous"></script>
+  <script src="../adsense.js" defer></script>  <meta name="google-adsense-account" content="ca-pub-2057098005458261">
+  <script type="text/plain" data-cookie-category="advertising" data-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2057098005458261" async crossorigin="anonymous"></script>
 </head>
 <body class="seo-page">
   <header class="site-header" id="siteHeader"></header>
@@ -45,9 +47,151 @@
 
       <section class="hero seo-top" style="order:0">
         <div class="hero-content">
-          <h1>Angle</h1>
-          <p>Convert common angle units for everyday, scientific, and engineering use.</p>
+          <h1>Angle Converter</h1>
+          <p>Convert angles with our Angle Converter. Switch between degrees, radians, gradians, turns, arcminutes, arcseconds, milliradians, and full circles. Useful for geometry, trigonometry, navigation, surveying, and engineering drawings.</p>
         </div>
+      </section>
+
+      <section class="converter-section category-landing-converter" data-category-converter="angle">
+        <section class="tool-section" id="converter" aria-labelledby="converterTitle">
+          <h2 id="converterTitle" class="visually-hidden">Angle converter</h2>
+
+          <div class="tool-layout">
+            <aside class="category-panel" aria-label="Converter categories">
+              <label class="field-label" for="unitSearch">Search all units</label>
+              <input class="compact-search" id="unitSearch" type="search" placeholder="Search all units">
+              <div class="category-list" id="categoryList"></div>
+            </aside>
+
+            <section class="converter-panel" aria-label="Active converter">
+              <div class="converter-header">
+                <div>
+                  <p class="panel-kicker" id="activeCategoryKind">Converter</p>
+                  <h2 id="activeCategoryName">Angle Converter</h2>
+                  <p id="activeCategoryDescription" hidden>Convert radians, degrees, gradians, turns, arcminutes, arcseconds, and milliradians.</p>
+                </div>
+                <button class="favorite-button" id="favoriteButton" type="button" aria-pressed="false">
+                  <span aria-hidden="true">+</span>
+                  Favorite
+                </button>
+              </div>
+
+              <div class="converter-grid">
+                <label class="unit-box" for="fromValue">
+                  <span>From Unit</span>
+                  <input id="fromValue" type="text" inputmode="decimal" value="1" autocomplete="off">
+                  <select id="fromUnit" aria-label="From unit"></select>
+                </label>
+
+                <button class="swap-button" id="swapButton" type="button" aria-label="Swap units">&#8644;</button>
+
+                <label class="unit-box" for="toValue">
+                  <span>To Unit</span>
+                  <input id="toValue" type="text" readonly>
+                  <select id="toUnit" aria-label="To unit"></select>
+                </label>
+              </div>
+
+              <div class="converter-controls" aria-label="Result formatting controls">
+                <label>Decimal control
+                  <input id="precisionControl" type="number" min="2" max="15" value="12">
+                </label>
+                <label>Notation
+                  <select id="notationMode">
+                    <option value="auto">Auto</option>
+                    <option value="decimal">Decimal</option>
+                    <option value="scientific">Scientific</option>
+                    <option value="engineering">Engineering</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="context-panel" id="contextPanel" hidden>
+                <div class="context-copy">
+                  <strong>Context values</strong>
+                  <span id="contextHelp">Some unit families need one extra value for a physically accurate result.</span>
+                </div>
+                <div class="context-grid electricity-context">
+                  <label>Voltage
+                    <input id="contextVoltage" type="number" min="0" step="any" value="120">
+                  </label>
+                  <label>Current
+                    <input id="contextCurrent" type="number" min="0" step="any" value="10">
+                  </label>
+                  <label>Resistance
+                    <input id="contextResistance" type="number" min="0" step="any" value="12">
+                  </label>
+                  <label>Hours
+                    <input id="contextHours" type="number" min="0" step="any" value="1">
+                  </label>
+                </div>
+                <div class="context-grid agriculture-context">
+                  <label>Liquid density, kg/L
+                    <input id="contextDensity" type="number" min="0" step="any" value="1">
+                  </label>
+                </div>
+              </div>
+
+              <div class="result-bar">
+                <div>
+                  <span class="result-label">Result</span>
+                  <strong id="resultText">1 degree = 0.0174532925 radian</strong>
+                </div>
+                <div class="result-actions">
+                  <button class="copy-button" id="copyButton" type="button">Copy result</button>
+                  <button class="copy-button secondary" id="shareButton" type="button">Share</button>
+                </div>
+              </div>
+              <section class="converter-ad-slot" data-ad-placement="converter" aria-label="Converter advertisement placeholder">
+                <span>Advertisement</span>
+                <strong>Converter ad slot</strong>
+                <p>Reserved below the result so the calculator remains usable.</p>
+              </section>
+              <div class="definition-panel" id="definitionPanel">
+                <article>
+                  <span>From definition</span>
+                  <p id="fromDefinition">A degree is pi/180 radians.</p>
+                </article>
+                <article>
+                  <span>To definition</span>
+                  <p id="toDefinition">The radian is the SI angle unit.</p>
+                </article>
+                <article>
+                  <span>Formula</span>
+                  <p id="formulaText">Result = input x 0.01745329252 / 1.</p>
+                </article>
+              </div>
+              <p class="conversion-note" id="conversionNote">Angle uses radians as the base unit.</p>
+            </section>
+
+            <aside class="activity-panel" aria-label="Saved and recent conversions">
+              <aside class="sidebar-ad" data-ad-placement="sidebar" aria-label="Sidebar advertisement placeholder">
+                Advertisement
+              </aside>
+              <section>
+                <div class="activity-heading">
+                  <h3>Favorite converters</h3>
+                  <button type="button" id="clearFavorites">Clear</button>
+                </div>
+                <div class="mini-list" id="favoritesList"></div>
+              </section>
+              <section>
+                <div class="activity-heading">
+                  <h3>Recently used</h3>
+                  <button type="button" id="clearRecent">Clear</button>
+                </div>
+                <div class="mini-list" id="recentList"></div>
+              </section>
+              <section>
+                <div class="activity-heading">
+                  <h3>Conversion history</h3>
+                  <button type="button" id="clearHistory">Clear</button>
+                </div>
+                <div class="history-list" id="historyList"></div>
+              </section>
+            </aside>
+          </div>
+        </section>
       </section>
 
             <section class="seo-article seo-intro" aria-labelledby="angleMeasuresTitle">
@@ -81,14 +225,11 @@
             <h2 id="allConversionsTitle">All Angle Conversions</h2>
           </div>
         </div>
-        <label class="field-label" for="allConversionsSearch">Search angle conversions</label>
-        <input class="compact-search" id="allConversionsSearch" type="search" placeholder="Search angle conversions, e.g. degrees to radians">
-        <p class="conversion-note" id="allConversionsCount">56 of 56 conversions shown</p>
-        <div class="conversions-grid" id="allConversionsGrid" role="list"><a class="conversion-card" role="listitem" href="arcminutes-to-arcseconds/">Arcminutes to Arcseconds</a><a class="conversion-card" role="listitem" href="arcminutes-to-circles/">Arcminutes to Circles</a><a class="conversion-card" role="listitem" href="arcminutes-to-degrees/">Arcminutes to Degrees</a><a class="conversion-card" role="listitem" href="arcminutes-to-gradians/">Arcminutes to Gradians</a><a class="conversion-card" role="listitem" href="arcminutes-to-milliradians/">Arcminutes to Milliradians</a><a class="conversion-card" role="listitem" href="arcminutes-to-radians/">Arcminutes to Radians</a><a class="conversion-card" role="listitem" href="arcminutes-to-turns/">Arcminutes to Turns</a><a class="conversion-card" role="listitem" href="arcseconds-to-arcminutes/">Arcseconds to Arcminutes</a><a class="conversion-card" role="listitem" href="arcseconds-to-circles/">Arcseconds to Circles</a><a class="conversion-card" role="listitem" href="arcseconds-to-degrees/">Arcseconds to Degrees</a><a class="conversion-card" role="listitem" href="arcseconds-to-gradians/">Arcseconds to Gradians</a><a class="conversion-card" role="listitem" href="arcseconds-to-milliradians/">Arcseconds to Milliradians</a><a class="conversion-card" role="listitem" href="arcseconds-to-radians/">Arcseconds to Radians</a><a class="conversion-card" role="listitem" href="arcseconds-to-turns/">Arcseconds to Turns</a><a class="conversion-card" role="listitem" href="circles-to-arcminutes/">Circles to Arcminutes</a><a class="conversion-card" role="listitem" href="circles-to-arcseconds/">Circles to Arcseconds</a><a class="conversion-card" role="listitem" href="circles-to-degrees/">Circles to Degrees</a><a class="conversion-card" role="listitem" href="circles-to-gradians/">Circles to Gradians</a><a class="conversion-card" role="listitem" href="circles-to-milliradians/">Circles to Milliradians</a><a class="conversion-card" role="listitem" href="circles-to-radians/">Circles to Radians</a><a class="conversion-card" role="listitem" href="circles-to-turns/">Circles to Turns</a><a class="conversion-card" role="listitem" href="degrees-to-arcminutes/">Degrees to Arcminutes</a><a class="conversion-card" role="listitem" href="degrees-to-arcseconds/">Degrees to Arcseconds</a><a class="conversion-card" role="listitem" href="degrees-to-circles/">Degrees to Circles</a><a class="conversion-card" role="listitem" href="degrees-to-gradians/">Degrees to Gradians</a><a class="conversion-card" role="listitem" href="degrees-to-milliradians/">Degrees to Milliradians</a><a class="conversion-card" role="listitem" href="degrees-to-radians/">Degrees to Radians</a><a class="conversion-card" role="listitem" href="degrees-to-turns/">Degrees to Turns</a><a class="conversion-card" role="listitem" href="gradians-to-arcminutes/">Gradians to Arcminutes</a><a class="conversion-card" role="listitem" href="gradians-to-arcseconds/">Gradians to Arcseconds</a><a class="conversion-card" role="listitem" href="gradians-to-circles/">Gradians to Circles</a><a class="conversion-card" role="listitem" href="gradians-to-degrees/">Gradians to Degrees</a><a class="conversion-card" role="listitem" href="gradians-to-milliradians/">Gradians to Milliradians</a><a class="conversion-card" role="listitem" href="gradians-to-radians/">Gradians to Radians</a><a class="conversion-card" role="listitem" href="gradians-to-turns/">Gradians to Turns</a><a class="conversion-card" role="listitem" href="milliradians-to-arcminutes/">Milliradians to Arcminutes</a><a class="conversion-card" role="listitem" href="milliradians-to-arcseconds/">Milliradians to Arcseconds</a><a class="conversion-card" role="listitem" href="milliradians-to-circles/">Milliradians to Circles</a><a class="conversion-card" role="listitem" href="milliradians-to-degrees/">Milliradians to Degrees</a><a class="conversion-card" role="listitem" href="milliradians-to-gradians/">Milliradians to Gradians</a><a class="conversion-card" role="listitem" href="milliradians-to-radians/">Milliradians to Radians</a><a class="conversion-card" role="listitem" href="milliradians-to-turns/">Milliradians to Turns</a><a class="conversion-card" role="listitem" href="radians-to-arcminutes/">Radians to Arcminutes</a><a class="conversion-card" role="listitem" href="radians-to-arcseconds/">Radians to Arcseconds</a><a class="conversion-card" role="listitem" href="radians-to-circles/">Radians to Circles</a><a class="conversion-card" role="listitem" href="radians-to-degrees/">Radians to Degrees</a><a class="conversion-card" role="listitem" href="radians-to-gradians/">Radians to Gradians</a><a class="conversion-card" role="listitem" href="radians-to-milliradians/">Radians to Milliradians</a><a class="conversion-card" role="listitem" href="radians-to-turns/">Radians to Turns</a><a class="conversion-card" role="listitem" href="turns-to-arcminutes/">Turns to Arcminutes</a><a class="conversion-card" role="listitem" href="turns-to-arcseconds/">Turns to Arcseconds</a><a class="conversion-card" role="listitem" href="turns-to-circles/">Turns to Circles</a><a class="conversion-card" role="listitem" href="turns-to-degrees/">Turns to Degrees</a><a class="conversion-card" role="listitem" href="turns-to-gradians/">Turns to Gradians</a><a class="conversion-card" role="listitem" href="turns-to-milliradians/">Turns to Milliradians</a><a class="conversion-card" role="listitem" href="turns-to-radians/">Turns to Radians</a></div>
+        <div class="conversions-grid" id="allConversionsList" role="list"><a class="conversion-card" role="listitem" href="degrees-to-radians/">Degrees to Radians</a><a class="conversion-card" role="listitem" href="radians-to-degrees/">Radians to Degrees</a><a class="conversion-card" role="listitem" href="degrees-to-arcminutes/">Degrees to Arcminutes</a><a class="conversion-card" role="listitem" href="arcminutes-to-degrees/">Arcminutes to Degrees</a><a class="conversion-card" role="listitem" href="degrees-to-arcseconds/">Degrees to Arcseconds</a><a class="conversion-card" role="listitem" href="arcseconds-to-degrees/">Arcseconds to Degrees</a><a class="conversion-card" role="listitem" href="arcminutes-to-arcseconds/">Arcminutes to Arcseconds</a><a class="conversion-card" role="listitem" href="arcseconds-to-arcminutes/">Arcseconds to Arcminutes</a><a class="conversion-card" role="listitem" href="degrees-to-gradians/">Degrees to Gradians</a><a class="conversion-card" role="listitem" href="gradians-to-degrees/">Gradians to Degrees</a><a class="conversion-card" role="listitem" href="radians-to-gradians/">Radians to Gradians</a><a class="conversion-card" role="listitem" href="gradians-to-radians/">Gradians to Radians</a><a class="conversion-card" role="listitem" href="degrees-to-turns/">Degrees to Turns</a><a class="conversion-card" role="listitem" href="turns-to-degrees/">Turns to Degrees</a><a class="conversion-card" role="listitem" href="radians-to-turns/">Radians to Turns</a><a class="conversion-card" role="listitem" href="turns-to-radians/">Turns to Radians</a><a class="conversion-card" role="listitem" href="degrees-to-milliradians/">Degrees to Milliradians</a><a class="conversion-card" role="listitem" href="milliradians-to-degrees/">Milliradians to Degrees</a><a class="conversion-card" role="listitem" href="radians-to-milliradians/">Radians to Milliradians</a><a class="conversion-card" role="listitem" href="milliradians-to-radians/">Milliradians to Radians</a><a class="conversion-card" role="listitem" href="milliradians-to-arcminutes/">Milliradians to Arcminutes</a><a class="conversion-card" role="listitem" href="arcminutes-to-milliradians/">Arcminutes to Milliradians</a><a class="conversion-card" role="listitem" href="milliradians-to-arcseconds/">Milliradians to Arcseconds</a><a class="conversion-card" role="listitem" href="arcseconds-to-milliradians/">Arcseconds to Milliradians</a><a class="conversion-card" role="listitem" href="degrees-to-quadrants/">Degrees to Quadrants</a><a class="conversion-card" role="listitem" href="quadrants-to-degrees/">Quadrants to Degrees</a><a class="conversion-card" role="listitem" href="radians-to-arcminutes/">Radians to Arcminutes</a><a class="conversion-card" role="listitem" href="arcminutes-to-radians/">Arcminutes to Radians</a><a class="conversion-card" role="listitem" href="radians-to-arcseconds/">Radians to Arcseconds</a><a class="conversion-card" role="listitem" href="arcseconds-to-radians/">Arcseconds to Radians</a><a class="conversion-card" role="listitem" href="gradians-to-arcminutes/">Gradians to Arcminutes</a><a class="conversion-card" role="listitem" href="arcminutes-to-gradians/">Arcminutes to Gradians</a><a class="conversion-card" role="listitem" href="gradians-to-turns/">Gradians to Turns</a><a class="conversion-card" role="listitem" href="turns-to-gradians/">Turns to Gradians</a><a class="conversion-card" role="listitem" href="turns-to-arcminutes/">Turns to Arcminutes</a><a class="conversion-card" role="listitem" href="arcminutes-to-turns/">Arcminutes to Turns</a><a class="conversion-card" role="listitem" href="turns-to-milliradians/">Turns to Milliradians</a><a class="conversion-card" role="listitem" href="milliradians-to-turns/">Milliradians to Turns</a><a class="conversion-card" role="listitem" href="gradians-to-milliradians/">Gradians to Milliradians</a><a class="conversion-card" role="listitem" href="quadrants-to-radians/">Quadrants to Radians</a></div>
       </section>
 
       <script>
-        window.__categoryConversions = [{"slug":"arcminutes-to-arcseconds","title":"Arcminutes to Arcseconds","href":"arcminutes-to-arcseconds/"},{"slug":"arcminutes-to-circles","title":"Arcminutes to Circles","href":"arcminutes-to-circles/"},{"slug":"arcminutes-to-degrees","title":"Arcminutes to Degrees","href":"arcminutes-to-degrees/"},{"slug":"arcminutes-to-gradians","title":"Arcminutes to Gradians","href":"arcminutes-to-gradians/"},{"slug":"arcminutes-to-milliradians","title":"Arcminutes to Milliradians","href":"arcminutes-to-milliradians/"},{"slug":"arcminutes-to-radians","title":"Arcminutes to Radians","href":"arcminutes-to-radians/"},{"slug":"arcminutes-to-turns","title":"Arcminutes to Turns","href":"arcminutes-to-turns/"},{"slug":"arcseconds-to-arcminutes","title":"Arcseconds to Arcminutes","href":"arcseconds-to-arcminutes/"},{"slug":"arcseconds-to-circles","title":"Arcseconds to Circles","href":"arcseconds-to-circles/"},{"slug":"arcseconds-to-degrees","title":"Arcseconds to Degrees","href":"arcseconds-to-degrees/"},{"slug":"arcseconds-to-gradians","title":"Arcseconds to Gradians","href":"arcseconds-to-gradians/"},{"slug":"arcseconds-to-milliradians","title":"Arcseconds to Milliradians","href":"arcseconds-to-milliradians/"},{"slug":"arcseconds-to-radians","title":"Arcseconds to Radians","href":"arcseconds-to-radians/"},{"slug":"arcseconds-to-turns","title":"Arcseconds to Turns","href":"arcseconds-to-turns/"},{"slug":"circles-to-arcminutes","title":"Circles to Arcminutes","href":"circles-to-arcminutes/"},{"slug":"circles-to-arcseconds","title":"Circles to Arcseconds","href":"circles-to-arcseconds/"},{"slug":"circles-to-degrees","title":"Circles to Degrees","href":"circles-to-degrees/"},{"slug":"circles-to-gradians","title":"Circles to Gradians","href":"circles-to-gradians/"},{"slug":"circles-to-milliradians","title":"Circles to Milliradians","href":"circles-to-milliradians/"},{"slug":"circles-to-radians","title":"Circles to Radians","href":"circles-to-radians/"},{"slug":"circles-to-turns","title":"Circles to Turns","href":"circles-to-turns/"},{"slug":"degrees-to-arcminutes","title":"Degrees to Arcminutes","href":"degrees-to-arcminutes/"},{"slug":"degrees-to-arcseconds","title":"Degrees to Arcseconds","href":"degrees-to-arcseconds/"},{"slug":"degrees-to-circles","title":"Degrees to Circles","href":"degrees-to-circles/"},{"slug":"degrees-to-gradians","title":"Degrees to Gradians","href":"degrees-to-gradians/"},{"slug":"degrees-to-milliradians","title":"Degrees to Milliradians","href":"degrees-to-milliradians/"},{"slug":"degrees-to-radians","title":"Degrees to Radians","href":"degrees-to-radians/"},{"slug":"degrees-to-turns","title":"Degrees to Turns","href":"degrees-to-turns/"},{"slug":"gradians-to-arcminutes","title":"Gradians to Arcminutes","href":"gradians-to-arcminutes/"},{"slug":"gradians-to-arcseconds","title":"Gradians to Arcseconds","href":"gradians-to-arcseconds/"},{"slug":"gradians-to-circles","title":"Gradians to Circles","href":"gradians-to-circles/"},{"slug":"gradians-to-degrees","title":"Gradians to Degrees","href":"gradians-to-degrees/"},{"slug":"gradians-to-milliradians","title":"Gradians to Milliradians","href":"gradians-to-milliradians/"},{"slug":"gradians-to-radians","title":"Gradians to Radians","href":"gradians-to-radians/"},{"slug":"gradians-to-turns","title":"Gradians to Turns","href":"gradians-to-turns/"},{"slug":"milliradians-to-arcminutes","title":"Milliradians to Arcminutes","href":"milliradians-to-arcminutes/"},{"slug":"milliradians-to-arcseconds","title":"Milliradians to Arcseconds","href":"milliradians-to-arcseconds/"},{"slug":"milliradians-to-circles","title":"Milliradians to Circles","href":"milliradians-to-circles/"},{"slug":"milliradians-to-degrees","title":"Milliradians to Degrees","href":"milliradians-to-degrees/"},{"slug":"milliradians-to-gradians","title":"Milliradians to Gradians","href":"milliradians-to-gradians/"},{"slug":"milliradians-to-radians","title":"Milliradians to Radians","href":"milliradians-to-radians/"},{"slug":"milliradians-to-turns","title":"Milliradians to Turns","href":"milliradians-to-turns/"},{"slug":"radians-to-arcminutes","title":"Radians to Arcminutes","href":"radians-to-arcminutes/"},{"slug":"radians-to-arcseconds","title":"Radians to Arcseconds","href":"radians-to-arcseconds/"},{"slug":"radians-to-circles","title":"Radians to Circles","href":"radians-to-circles/"},{"slug":"radians-to-degrees","title":"Radians to Degrees","href":"radians-to-degrees/"},{"slug":"radians-to-gradians","title":"Radians to Gradians","href":"radians-to-gradians/"},{"slug":"radians-to-milliradians","title":"Radians to Milliradians","href":"radians-to-milliradians/"},{"slug":"radians-to-turns","title":"Radians to Turns","href":"radians-to-turns/"},{"slug":"turns-to-arcminutes","title":"Turns to Arcminutes","href":"turns-to-arcminutes/"},{"slug":"turns-to-arcseconds","title":"Turns to Arcseconds","href":"turns-to-arcseconds/"},{"slug":"turns-to-circles","title":"Turns to Circles","href":"turns-to-circles/"},{"slug":"turns-to-degrees","title":"Turns to Degrees","href":"turns-to-degrees/"},{"slug":"turns-to-gradians","title":"Turns to Gradians","href":"turns-to-gradians/"},{"slug":"turns-to-milliradians","title":"Turns to Milliradians","href":"turns-to-milliradians/"},{"slug":"turns-to-radians","title":"Turns to Radians","href":"turns-to-radians/"}]);
+        window.__categoryConversions = [{"slug":"arcminutes-to-arcseconds","title":"Arcminutes to Arcseconds","href":"arcminutes-to-arcseconds/"},{"slug":"arcminutes-to-circles","title":"Arcminutes to Circles","href":"arcminutes-to-circles/"},{"slug":"arcminutes-to-degrees","title":"Arcminutes to Degrees","href":"arcminutes-to-degrees/"},{"slug":"arcminutes-to-gradians","title":"Arcminutes to Gradians","href":"arcminutes-to-gradians/"},{"slug":"arcminutes-to-milliradians","title":"Arcminutes to Milliradians","href":"arcminutes-to-milliradians/"},{"slug":"arcminutes-to-radians","title":"Arcminutes to Radians","href":"arcminutes-to-radians/"},{"slug":"arcminutes-to-turns","title":"Arcminutes to Turns","href":"arcminutes-to-turns/"},{"slug":"arcseconds-to-arcminutes","title":"Arcseconds to Arcminutes","href":"arcseconds-to-arcminutes/"},{"slug":"arcseconds-to-circles","title":"Arcseconds to Circles","href":"arcseconds-to-circles/"},{"slug":"arcseconds-to-degrees","title":"Arcseconds to Degrees","href":"arcseconds-to-degrees/"},{"slug":"arcseconds-to-gradians","title":"Arcseconds to Gradians","href":"arcseconds-to-gradians/"},{"slug":"arcseconds-to-milliradians","title":"Arcseconds to Milliradians","href":"arcseconds-to-milliradians/"},{"slug":"arcseconds-to-radians","title":"Arcseconds to Radians","href":"arcseconds-to-radians/"},{"slug":"arcseconds-to-turns","title":"Arcseconds to Turns","href":"arcseconds-to-turns/"},{"slug":"circles-to-arcminutes","title":"Circles to Arcminutes","href":"circles-to-arcminutes/"},{"slug":"circles-to-arcseconds","title":"Circles to Arcseconds","href":"circles-to-arcseconds/"},{"slug":"circles-to-degrees","title":"Circles to Degrees","href":"circles-to-degrees/"},{"slug":"circles-to-gradians","title":"Circles to Gradians","href":"circles-to-gradians/"},{"slug":"circles-to-milliradians","title":"Circles to Milliradians","href":"circles-to-milliradians/"},{"slug":"circles-to-radians","title":"Circles to Radians","href":"circles-to-radians/"},{"slug":"circles-to-turns","title":"Circles to Turns","href":"circles-to-turns/"},{"slug":"degrees-to-arcminutes","title":"Degrees to Arcminutes","href":"degrees-to-arcminutes/"},{"slug":"degrees-to-arcseconds","title":"Degrees to Arcseconds","href":"degrees-to-arcseconds/"},{"slug":"degrees-to-circles","title":"Degrees to Circles","href":"degrees-to-circles/"},{"slug":"degrees-to-gradians","title":"Degrees to Gradians","href":"degrees-to-gradians/"},{"slug":"degrees-to-milliradians","title":"Degrees to Milliradians","href":"degrees-to-milliradians/"},{"slug":"degrees-to-radians","title":"Degrees to Radians","href":"degrees-to-radians/"},{"slug":"degrees-to-turns","title":"Degrees to Turns","href":"degrees-to-turns/"},{"slug":"gradians-to-arcminutes","title":"Gradians to Arcminutes","href":"gradians-to-arcminutes/"},{"slug":"gradians-to-arcseconds","title":"Gradians to Arcseconds","href":"gradians-to-arcseconds/"},{"slug":"gradians-to-circles","title":"Gradians to Circles","href":"gradians-to-circles/"},{"slug":"gradians-to-degrees","title":"Gradians to Degrees","href":"gradians-to-degrees/"},{"slug":"gradians-to-milliradians","title":"Gradians to Milliradians","href":"gradians-to-milliradians/"},{"slug":"gradians-to-radians","title":"Gradians to Radians","href":"gradians-to-radians/"},{"slug":"gradians-to-turns","title":"Gradians to Turns","href":"gradians-to-turns/"},{"slug":"milliradians-to-arcminutes","title":"Milliradians to Arcminutes","href":"milliradians-to-arcminutes/"},{"slug":"milliradians-to-arcseconds","title":"Milliradians to Arcseconds","href":"milliradians-to-arcseconds/"},{"slug":"milliradians-to-circles","title":"Milliradians to Circles","href":"milliradians-to-circles/"},{"slug":"milliradians-to-degrees","title":"Milliradians to Degrees","href":"milliradians-to-degrees/"},{"slug":"milliradians-to-gradians","title":"Milliradians to Gradians","href":"milliradians-to-gradians/"},{"slug":"milliradians-to-radians","title":"Milliradians to Radians","href":"milliradians-to-radians/"},{"slug":"milliradians-to-turns","title":"Milliradians to Turns","href":"milliradians-to-turns/"},{"slug":"radians-to-arcminutes","title":"Radians to Arcminutes","href":"radians-to-arcminutes/"},{"slug":"radians-to-arcseconds","title":"Radians to Arcseconds","href":"radians-to-arcseconds/"},{"slug":"radians-to-circles","title":"Radians to Circles","href":"radians-to-circles/"},{"slug":"radians-to-degrees","title":"Radians to Degrees","href":"radians-to-degrees/"},{"slug":"radians-to-gradians","title":"Radians to Gradians","href":"radians-to-gradians/"},{"slug":"radians-to-milliradians","title":"Radians to Milliradians","href":"radians-to-milliradians/"},{"slug":"radians-to-turns","title":"Radians to Turns","href":"radians-to-turns/"},{"slug":"turns-to-arcminutes","title":"Turns to Arcminutes","href":"turns-to-arcminutes/"},{"slug":"turns-to-arcseconds","title":"Turns to Arcseconds","href":"turns-to-arcseconds/"},{"slug":"turns-to-circles","title":"Turns to Circles","href":"turns-to-circles/"},{"slug":"turns-to-degrees","title":"Turns to Degrees","href":"turns-to-degrees/"},{"slug":"turns-to-gradians","title":"Turns to Gradians","href":"turns-to-gradians/"},{"slug":"turns-to-milliradians","title":"Turns to Milliradians","href":"turns-to-milliradians/"},{"slug":"turns-to-radians","title":"Turns to Radians","href":"turns-to-radians/"}];
         (function () {
           const data = window.__categoryConversions || [];
           const grid = document.getElementById('allConversionsGrid');
@@ -103,20 +244,21 @@
                 grid.innerHTML = data.map((item) =>
                   '<a class="conversion-card" role="listitem" href="' + item.href + '">' + item.title + '</a>'
                 ).join('');
-                hasFiltered = false;
+                hasFiltered = false; if (window.ucHubCardsChanged) window.ucHubCardsChanged();
               }
               if (count) {
-                count.textContent = data.length + ' of ' + data.length + ' conversions shown';
+                count.textContent = window.ucHubCount ? window.ucHubCount(data.length, data.length) : data.length + ' of ' + data.length + ' conversions shown';
               }
               return;
             }
-            const filtered = data.filter((item) => item.title.toLowerCase().includes(term));
+            const hubMatch = window.ucHubSearchMatcher ? window.ucHubSearchMatcher(term) : null;
+            const filtered = data.filter((item) => hubMatch ? hubMatch(item) : item.title.toLowerCase().includes(term));
             grid.innerHTML = filtered.map((item) =>
               '<a class="conversion-card" role="listitem" href="' + item.href + '">' + item.title + '</a>'
             ).join('');
-            hasFiltered = true;
+            hasFiltered = true; if (window.ucHubCardsChanged) window.ucHubCardsChanged();
             if (count) {
-              count.textContent = filtered.length + ' of ' + data.length + ' conversions shown';
+              count.textContent = window.ucHubCount ? window.ucHubCount(filtered.length, data.length) : filtered.length + ' of ' + data.length + ' conversions shown';
             }
           }
           if (search) {

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 SITEMAP_PATH = ROOT / "sitemap.xml"
 TEMPLATE_PATH = ROOT / "templates" / "kg-to-lbs-template.html"
 REGISTRY_PATH = ROOT / "seo-conversion-registry.json"
-APP_JS_PATH = ROOT / "app.js"
+APP_JS_PATH = ROOT / "src" / "app.js"  # readable source; root app.js is the minified build
 
 UNIT_CATALOG = {
     "kilogram": {"name": "Kilogram", "symbol": "kg", "definition": "The kilogram (kg) is the SI base unit of mass.", "factor": 1.0, "category": "weight"},
@@ -264,7 +264,7 @@ def build_breadcrumb_html(page_data: Dict[str, object], depth: int, category_lab
     # more than one level deep.
     if is_category_page:
         return (
-            f'<a href="../index.html">Home</a>'
+            f'<a href="/">Home</a>'
             f'<span>/</span>'
             f'<span>{escape(category_label)}</span>'
         )
@@ -282,7 +282,7 @@ def build_breadcrumb_html(page_data: Dict[str, object], depth: int, category_lab
     else:
         category_page = "index.html"
     return (
-        f'<a href="../index.html">Home</a>'
+        f'<a href="/">Home</a>'
         f'<span>/</span>'
         f'<a href="../{category_page}">{escape(category_label)}</a>'
         f'<span>/</span>'
@@ -556,13 +556,125 @@ def build_related_links(from_info: Dict[str, object], to_info: Dict[str, object]
     return links
 
 
-def build_faqs(from_info: Dict[str, object], to_info: Dict[str, object], formula: str) -> List[Tuple[str, str]]:
+
+def pluralize_unit_phrase(name: str) -> str:
+    """Pluralize the final countable word in a unit name."""
+    words = name.strip().split()
+    if not words:
+        return name
+
+    word = words[-1]
+    lower = word.lower()
+
+    irregular = {
+        "foot": "feet",
+        "tooth": "teeth",
+        "man": "men",
+        "woman": "women",
+        "person": "people",
+        "child": "children",
+    }
+
+    if lower in irregular:
+        plural = irregular[lower]
+        words[-1] = plural.capitalize() if word[0].isupper() else plural
+    elif lower.endswith(("s", "x", "z", "ch", "sh")):
+        words[-1] = word + "es"
+    elif lower.endswith("y") and len(word) > 1 and lower[-2] not in "aeiou":
+        words[-1] = word[:-1] + "ies"
+    else:
+        words[-1] = word + "s"
+
+    return " ".join(words)
+
+
+def format_faq_unit_name(name: str, plural: bool = False) -> str:
+    """Format compound units without pluralizing the denominator."""
+    parts = re.split(r"\s+per\s+", name.strip(), maxsplit=1, flags=re.IGNORECASE)
+
+    numerator = parts[0]
+    denominator = parts[1] if len(parts) == 2 else None
+
+    # Normalize known time denominators to singular.
+    time_denominators = {
+        "second": "Second",
+        "seconds": "Second",
+        "minute": "Minute",
+        "minutes": "Minute",
+        "hour": "Hour",
+        "hours": "Hour",
+        "day": "Day",
+        "days": "Day",
+        "week": "Week",
+        "weeks": "Week",
+        "fortnight": "Fortnight",
+        "fortnights": "Fortnight",
+        "month": "Month",
+        "months": "Month",
+        "year": "Year",
+        "years": "Year",
+        "decade": "Decade",
+        "decades": "Decade",
+        "century": "Century",
+        "centuries": "Century",
+    }
+
+    if plural:
+        numerator = pluralize_unit_phrase(numerator)
+
+    if denominator is not None:
+        normalized = time_denominators.get(denominator.lower())
+        if normalized:
+            denominator = normalized
+        return f"{numerator} per {denominator}"
+
+    return numerator
+
+
+def build_faqs(
+    from_info: Dict[str, object],
+    to_info: Dict[str, object],
+    formula: str
+) -> List[Tuple[str, str]]:
+    conversion_factor = (
+        float(from_info.get("factor", 1.0))
+        / float(to_info.get("factor", 1.0))
+    )
+
+    source_name = format_faq_unit_name(
+        str(from_info["name"]),
+        plural=False
+    )
+
+    target_name = format_faq_unit_name(
+        str(to_info["name"]),
+        plural=not math.isclose(
+            conversion_factor, 1.0, rel_tol=1e-12, abs_tol=1e-12
+        )
+    )
+
     return [
-        ("How many units are in one conversion?", f"One {from_info['name']} equals {format_factor(float(from_info.get('factor', 1.0)) / float(to_info.get('factor', 1.0)))} {to_info['name']}s."),
-        ("How do you convert units?", f"Multiply the input value by the conversion factor and use the formula {formula}."),
-        ("What is the conversion formula?", f"{formula}"),
-        (f"Is {from_info['name']} an SI unit?", f"{from_info['name']} is a standard unit in this converter library and is used for practical conversions."),
+        (
+            "How many units are in one conversion?",
+            f"One {source_name} equals "
+            f"{format_factor(conversion_factor)} {target_name}."
+        ),
+        (
+            "How do you convert units?",
+            f"Multiply the input value by the conversion factor "
+            f"and use the formula {formula}."
+        ),
+        (
+            "What is the conversion formula?",
+            f"{formula}"
+        ),
+        (
+            f"Is {source_name} an SI unit?",
+            f"{source_name} is a standard unit in this converter "
+            f"library and is used for practical conversions."
+        ),
     ]
+
 
 
 def build_about_text(from_info: Dict[str, object], to_info: Dict[str, object], category: str) -> str:
@@ -643,7 +755,7 @@ def render_page(page_data: Dict[str, object], canonical: str, depth: int) -> str
     # Ensure the hero heading is the clean human-readable conversion title.
     rendered = rendered.replace('<h1>kg to lbs</h1>', f'<h1>{escape(hero_title)}</h1>')
     rendered = rendered.replace('<p>Convert kilograms to pounds instantly with the same Universal Converter component used on the homepage.</p>', f'<p>{escape(description)}</p>')
-    rendered = rendered.replace('<nav class="breadcrumb" aria-label="Breadcrumb">\n        <a href="../index.html">Home</a>\n        <span>/</span>\n        <a href="../weight-converter.html">Weight</a>\n        <span>/</span>\n        <span>kg to lbs</span>\n      </nav>', f'<nav class="breadcrumb" aria-label="Breadcrumb">\n        {breadcrumb_html}\n      </nav>')
+    rendered = rendered.replace('<nav class="breadcrumb" aria-label="Breadcrumb">\n        <a href="/">Home</a>\n        <span>/</span>\n        <a href="../weight-converter.html">Weight</a>\n        <span>/</span>\n        <span>kg to lbs</span>\n      </nav>', f'<nav class="breadcrumb" aria-label="Breadcrumb">\n        {breadcrumb_html}\n      </nav>')
     # The "Formula" and "Conversion table" page-cards (and their placeholder
     # markup '<p>1 Kilograms = 2.2046226218 Pounds</p>' /
     # '<tbody><tr><td>1</td>...') were removed from the SEO conversion page
@@ -731,10 +843,25 @@ def render_page(page_data: Dict[str, object], canonical: str, depth: int) -> str
 
 
 def get_sitemap_paths(sitemap_path: Path) -> List[str]:
-    tree = ET.parse(sitemap_path)
-    root = tree.getroot()
+    """Return every <loc> URL. Accepts either a plain <urlset> sitemap or a
+    <sitemapindex> (the current layout: sitemap.xml lists sitemap-0001.xml,
+    sitemap-0002.xml, ...), in which case each referenced sitemap file located
+    next to the index is read in order."""
     namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap_path = Path(sitemap_path)
+    root = ET.parse(sitemap_path).getroot()
     urls = []
+    if root.tag.endswith("sitemapindex"):
+        for sitemap_elem in root.findall("sm:sitemap", namespace):
+            loc_elem = sitemap_elem.find("sm:loc", namespace)
+            if loc_elem is None or not loc_elem.text:
+                continue
+            part_name = Path(urlparse(loc_elem.text.strip()).path).name
+            part_path = sitemap_path.parent / part_name
+            if not part_path.is_file():
+                raise FileNotFoundError(f"Sitemap {part_name} listed in {sitemap_path.name} was not found at {part_path}")
+            urls.extend(get_sitemap_paths(part_path))
+        return urls
     for url_elem in root.findall("sm:url", namespace):
         loc_elem = url_elem.find("sm:loc", namespace)
         if loc_elem is not None and loc_elem.text:

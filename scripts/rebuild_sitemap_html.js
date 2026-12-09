@@ -3,14 +3,13 @@
  * rebuild_sitemap_html.js
  * ===================================================================
  * Rewrites sitemap.html's grid section to be lightweight (category
- * cards with a count + expand button, zero individual links in the
+ * cards with a "Browse conversions" button, zero individual links in the
  * initial DOM) and swaps the old eager index-building inline script for
  * a lazy-loading one that fetches sitemap-data/<slug>.json only when a
  * category is expanded.
  *
  * Everything outside the grid section and the final inline <script>
- * (doctype, <head>/meta/SEO tags, hero, #sitemapRouteCount static text,
- * search-bar markup, footer) is copied through BYTE-FOR-BYTE from the
+ * (doctype, <head>/meta/SEO tags, hero, search-bar markup, footer) is copied through BYTE-FOR-BYTE from the
  * input file - this script only touches the grid and the one script
  * block that operated on it.
  *
@@ -36,7 +35,7 @@ const scriptStart = html.indexOf('<script>', mainCloseIdx);
 const scriptEnd = html.indexOf('</script>', scriptStart) + '</script>'.length;
 if (scriptStart === -1 || scriptEnd === -1) throw new Error('Could not find the trailing inline <script> block');
 
-const before = html.slice(0, gridStart);           // doctype..head..hero..count..search bar (untouched)
+const before = html.slice(0, gridStart);           // doctype..head..hero..search bar (untouched)
 const betweenGridAndScript = html.slice(mainCloseIdx, scriptStart); // </main>..footer (untouched)
 const after = html.slice(scriptEnd);                // </body></html> (untouched)
 
@@ -48,12 +47,13 @@ function escapeHtml(s) {
 let grid = '<section class="page-grid sitemap-grid" aria-label="Sitemap categories">\n';
 for (const entry of index) {
   if (entry.type === 'category') {
-    const count = entry.count;
+    // entry.count stays in the index data for internal use, but category sizes are
+    // deliberately never rendered: the card only offers a "Browse conversions" button
+    // that lazy-loads sitemap-data/<slug>.json.
     grid += `      <section class="page-card" data-sitemap-category="${escapeHtml(entry.slug)}">` +
       `<div class="sitemap-card-head"><h2>${escapeHtml(entry.name)}</h2></div>` +
       `<div class="sitemap-card-scroll" hidden></div>` +
-      `<button type="button" class="sitemap-card-expand" data-category="${escapeHtml(entry.slug)}" aria-expanded="false">Show ${count.toLocaleString('en-US')} page${count === 1 ? '' : 's'}</button>` +
-      `<p class="sitemap-card-count">${count.toLocaleString('en-US')} pages</p>` +
+      `<button type="button" class="sitemap-card-expand" data-category="${escapeHtml(entry.slug)}" aria-expanded="false">Browse conversions</button>` +
       `</section>\n`;
   } else {
     grid += `      <section class="in-content-ad adsense-placeholder" data-ad-placement="${escapeHtml(entry.placement)}" aria-label="Advertisement" style="grid-column: 1 / -1;">\n` +
@@ -92,7 +92,8 @@ const newScript = `<script>
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = list[i][0];
-        a.textContent = list[i][1];
+        a.dataset.ucLabel = list[i][1];
+        a.textContent = window.ucSitemapLabel ? window.ucSitemapLabel(list[i][0], list[i][1]) : list[i][1];
         li.appendChild(a);
         frag.appendChild(li);
       }
@@ -105,7 +106,7 @@ const newScript = `<script>
         var more = document.createElement('button');
         more.type = 'button';
         more.className = 'sitemap-card-more';
-        more.textContent = 'Show more (' + upTo + ' of ' + list.length + ')';
+        more.textContent = window.ucSitemapText ? window.ucSitemapText('show_more_template', {}, 'Show more') : 'Show more';
         more.addEventListener('click', function () {
           renderPage(slug, container, list, Math.min(list.length, upTo + PAGE_SIZE));
         });
@@ -121,7 +122,7 @@ const newScript = `<script>
         if (expandBtn) expandBtn.hidden = true;
         return;
       }
-      if (expandBtn) { expandBtn.disabled = true; expandBtn.textContent = 'Loading…'; }
+      if (expandBtn) { expandBtn.disabled = true; expandBtn.textContent = window.ucSitemapText ? window.ucSitemapText('loading', {}, 'Loading…') : 'Loading…'; }
       fetch('sitemap-data/' + slug + '.json')
         .then(function (res) {
           if (!res.ok) throw new Error('failed to load ' + slug);
@@ -134,7 +135,7 @@ const newScript = `<script>
           renderPage(slug, container, list, Math.min(list.length, PAGE_SIZE));
         })
         .catch(function () {
-          if (expandBtn) { expandBtn.disabled = false; expandBtn.textContent = 'Could not load — try again'; }
+          if (expandBtn) { expandBtn.disabled = false; expandBtn.textContent = window.ucSitemapText ? window.ucSitemapText('load_failed', {}, 'Could not load — try again') : 'Could not load — try again'; }
         });
     }
 
@@ -147,7 +148,7 @@ const newScript = `<script>
     });
 
     // ---- Search ----
-    // Instant filter over the 27 category names (cheap, always available).
+    // Instant filter over the category names (cheap, always available).
     // Typing also expands+loads any category whose name OR already-cached
     // link list matches, without ever pulling every category's data into
     // memory at once just to power a search box.
@@ -171,16 +172,17 @@ const newScript = `<script>
         var name = (card.querySelector('h2') || {}).textContent || '';
         var nameMatch = name.toLowerCase().indexOf(query) !== -1;
         var cachedMatch = cache[slug] && cache[slug].some(function (pair) {
-          return pair[1].toLowerCase().indexOf(query) !== -1;
+          return (pair[1] + ' ' + (window.ucSitemapLabel ? window.ucSitemapLabel(pair[0], pair[1]) : '')).toLowerCase().indexOf(query) !== -1;
         });
         var visible = nameMatch || cachedMatch;
         card.hidden = !visible;
         if (visible) matchingCategories++;
       });
-      status.textContent = matchingCategories === 0
+      var statusEn = matchingCategories === 0
         ? 'No matching categories. Try a shorter term, or open a category below to search its pages directly.'
         : 'Showing ' + matchingCategories + ' matching categor' + (matchingCategories === 1 ? 'y' : 'ies') +
           '. Open a category to search its individual pages.';
+      status.textContent = window.ucSitemapText ? window.ucSitemapText(matchingCategories === 0 ? 'status_none' : 'status_some', { COUNT: matchingCategories }, statusEn) : statusEn;
     }
 
     input.addEventListener('input', function () {
