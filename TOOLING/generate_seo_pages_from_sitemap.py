@@ -556,125 +556,13 @@ def build_related_links(from_info: Dict[str, object], to_info: Dict[str, object]
     return links
 
 
-
-def pluralize_unit_phrase(name: str) -> str:
-    """Pluralize the final countable word in a unit name."""
-    words = name.strip().split()
-    if not words:
-        return name
-
-    word = words[-1]
-    lower = word.lower()
-
-    irregular = {
-        "foot": "feet",
-        "tooth": "teeth",
-        "man": "men",
-        "woman": "women",
-        "person": "people",
-        "child": "children",
-    }
-
-    if lower in irregular:
-        plural = irregular[lower]
-        words[-1] = plural.capitalize() if word[0].isupper() else plural
-    elif lower.endswith(("s", "x", "z", "ch", "sh")):
-        words[-1] = word + "es"
-    elif lower.endswith("y") and len(word) > 1 and lower[-2] not in "aeiou":
-        words[-1] = word[:-1] + "ies"
-    else:
-        words[-1] = word + "s"
-
-    return " ".join(words)
-
-
-def format_faq_unit_name(name: str, plural: bool = False) -> str:
-    """Format compound units without pluralizing the denominator."""
-    parts = re.split(r"\s+per\s+", name.strip(), maxsplit=1, flags=re.IGNORECASE)
-
-    numerator = parts[0]
-    denominator = parts[1] if len(parts) == 2 else None
-
-    # Normalize known time denominators to singular.
-    time_denominators = {
-        "second": "Second",
-        "seconds": "Second",
-        "minute": "Minute",
-        "minutes": "Minute",
-        "hour": "Hour",
-        "hours": "Hour",
-        "day": "Day",
-        "days": "Day",
-        "week": "Week",
-        "weeks": "Week",
-        "fortnight": "Fortnight",
-        "fortnights": "Fortnight",
-        "month": "Month",
-        "months": "Month",
-        "year": "Year",
-        "years": "Year",
-        "decade": "Decade",
-        "decades": "Decade",
-        "century": "Century",
-        "centuries": "Century",
-    }
-
-    if plural:
-        numerator = pluralize_unit_phrase(numerator)
-
-    if denominator is not None:
-        normalized = time_denominators.get(denominator.lower())
-        if normalized:
-            denominator = normalized
-        return f"{numerator} per {denominator}"
-
-    return numerator
-
-
-def build_faqs(
-    from_info: Dict[str, object],
-    to_info: Dict[str, object],
-    formula: str
-) -> List[Tuple[str, str]]:
-    conversion_factor = (
-        float(from_info.get("factor", 1.0))
-        / float(to_info.get("factor", 1.0))
-    )
-
-    source_name = format_faq_unit_name(
-        str(from_info["name"]),
-        plural=False
-    )
-
-    target_name = format_faq_unit_name(
-        str(to_info["name"]),
-        plural=not math.isclose(
-            conversion_factor, 1.0, rel_tol=1e-12, abs_tol=1e-12
-        )
-    )
-
+def build_faqs(from_info: Dict[str, object], to_info: Dict[str, object], formula: str) -> List[Tuple[str, str]]:
     return [
-        (
-            "How many units are in one conversion?",
-            f"One {source_name} equals "
-            f"{format_factor(conversion_factor)} {target_name}."
-        ),
-        (
-            "How do you convert units?",
-            f"Multiply the input value by the conversion factor "
-            f"and use the formula {formula}."
-        ),
-        (
-            "What is the conversion formula?",
-            f"{formula}"
-        ),
-        (
-            f"Is {source_name} an SI unit?",
-            f"{source_name} is a standard unit in this converter "
-            f"library and is used for practical conversions."
-        ),
+        ("How many units are in one conversion?", f"One {from_info['name']} equals {format_factor(float(from_info.get('factor', 1.0)) / float(to_info.get('factor', 1.0)))} {to_info['name']}s."),
+        ("How do you convert units?", f"Multiply the input value by the conversion factor and use the formula {formula}."),
+        ("What is the conversion formula?", f"{formula}"),
+        (f"Is {from_info['name']} an SI unit?", f"{from_info['name']} is a standard unit in this converter library and is used for practical conversions."),
     ]
-
 
 
 def build_about_text(from_info: Dict[str, object], to_info: Dict[str, object], category: str) -> str:
